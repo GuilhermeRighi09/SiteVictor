@@ -1,0 +1,274 @@
+/* --- CONFIGURAÇÕES TÉCNICAS --- */
+:root {
+    --rosa-fundo: #fffafa;
+    --rosa-suave: #ffe5ec;
+    --rosa-primario: #ff8fa3;
+    --rosa-dark: #c9184a;
+    --branco: #ffffff;
+    --texto: #4a4a4a;
+    --sombra-card: rgba(201, 24, 74, 0.08);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    scroll-behavior: smooth; 
+}
+
+body {
+    background-color: var(--rosa-fundo);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--texto);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* --- SEÇÃO INICIAL (HERO) --- */
+.hero {
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(to bottom, #ffffff, var(--rosa-fundo));
+    padding: 20px;
+}
+
+.hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    color: var(--rosa-dark);
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--rosa-primario);
+}
+
+/* --- CONTAINER CENTRALIZADO --- */
+.container {
+    width: 100%;
+    max-width: 900px;
+    padding: 40px 20px;
+}
+
+/* --- CARTA SENTIMENTAL --- */
+.secao-carta {
+    margin-bottom: 120px;
+}
+
+.papel-carta {
+    background: var(--branco);
+    padding: clamp(30px, 8vw, 70px);
+    border-radius: 4px;
+    box-shadow: 0 20px 60px var(--sombra-card);
+    text-align: center;
+    position: relative;
+}
+
+.papel-carta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--rosa-dark);
+    margin-bottom: 30px;
+}
+
+.papel-carta p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.assinatura {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--rosa-dark);
+    margin-top: 40px;
+}
+
+/* --- SEÇÃO DE DETALHES/VALORES --- */
+.secao-detalhes {
+    margin-bottom: 120px;
+    text-align: center;
+}
+
+.info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rosa-dark);
+    margin-bottom: 50px;
+}
+
+.grid-detalhes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+.item span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.item h4 {
+    color: var(--rosa-dark);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- GALERIA DE FOTOS --- */
+.album-container {
+    margin-bottom: 120px;
+    text-align: center;
+}
+
+.titulo-sessao {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--rosa-dark);
+    margin-bottom: 50px;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.foto-item {
+    background: var(--branco);
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.foto-item:hover {
+    transform: translateY(-10px);
+}
+
+.foto-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* --- MODAL (AMPLIAÇÃO) CENTRALIZADO --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 5000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.97);
+    cursor: pointer; /* Indica que clicar em qualquer lugar fecha */
+}
+
+.modal-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 75vh;
+    border-radius: 12px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+    animation: zoomIn 0.3s ease-out;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#caption {
+    margin-top: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--rosa-dark);
+    text-align: center;
+}
+
+/* --- DEDICATÓRIA FINAL --- */
+.final-words {
+    padding: 100px 20px;
+    text-align: center;
+    background-color: var(--branco);
+    width: 100%;
+}
+
+.decoracao { font-size: 2rem; color: var(--rosa-primario); margin-bottom: 20px; }
+
+.final-words h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: var(--rosa-dark);
+    margin-bottom: 20px;
+}
+
+.final-words p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* --- BOTÃO DE MÚSICA (FAB) --- */
+.music-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--rosa-dark);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 4000;
+    box-shadow: 0 10px 25px rgba(201, 24, 74, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.music-fab:hover { transform: scale(1.1); }
+
+/* --- ANIMAÇÕES DE SCROLL --- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 3.5rem; }
+    .papel-carta { padding: 40px 20px; }
+    .album-grid { grid-template-columns: 1fr; max-width: 350px; margin: 0 auto; }
+}
